@@ -5,22 +5,14 @@
 ## 安装
 
 1. 安装或启动 [YesPlayMusic 3.0](https://github.com/qier222/YesPlayMusic/releases)。此插件无法加载到 0.4.x。
-2. 解压 `ypm-netease-plugin-1.2.0.zip`，得到 `zero.netease` 文件夹（文件夹名是插件 ID，不要改名，否则会丢失登录状态与设置）。
-3. 在 YesPlayMusic 打开 **设置 → 插件 → 安装插件 → 从本地文件夹安装…**，选择这个文件夹，确认安装。
+2. 从 [Releases](https://github.com/Yasin27878/ypm-netease-plugin/releases) 下载 `ypm-netease-plugin-1.2.0.zip` 并解压，得到 `ypm-netease-plugin` 文件夹。
+3. 在 YesPlayMusic 打开 **设置 → 插件 → 安装插件 → 从本地文件夹安装…**，选中解压出来的 `ypm-netease-plugin` 文件夹，确认安装。
 4. 在 **设置 → 插件 → 音乐来源**中选中 **网易云音乐**。也可以点侧边栏左下角头像切换来源。
 5. 点击登录，使用网易云音乐手机 App 扫描二维码，并在手机上确认。登录后会显示个人歌单、喜欢的音乐、每日推荐和音乐云盘。
 
-本地导入时选的是包含 `plugin.json` 的文件夹，不是 ZIP 文件。也可以在「安装插件」里直接粘贴仓库地址 `https://github.com/Yasin27878/ypm-netease-plugin`，应用会取最新 Release，没有 Release 时使用默认分支。
+不需要手动把文件夹复制到插件目录：选好路径后应用会自己安装到插件位置。也可以跳过解压，在「安装插件」里直接粘贴仓库地址 `https://github.com/Yasin27878/ypm-netease-plugin`，应用会取最新 Release，没有 Release 时使用默认分支。
 
-手动安装路径：
-
-| 系统 | 将 `zero.netease` 文件夹放入 |
-| --- | --- |
-| macOS | `~/Library/Application Support/YesPlayMusic/plugins/` |
-| Windows | `%APPDATA%\YesPlayMusic\plugins\` |
-| Linux | `~/.local/share/YesPlayMusic/plugins/`，或 `$XDG_DATA_HOME/YesPlayMusic/plugins/` |
-
-手动复制后，在插件页点「重新加载」，再选择音乐来源。
+文件夹叫什么名字不影响识别，插件以 `plugin.json` 里的 `id`（`zero.netease`）为准；**不要修改这个 `id`**，否则会被当成新插件，登录状态和设置都会丢。
 
 ### 1.2.0 更新
 
@@ -102,6 +94,14 @@ npm run pack   # 输出 dist/ypm-netease-plugin-1.2.0.zip
 主要文件：`plugin.json` 声明权限和入口；`index.js` 实现 3.x 协议操作；`api.js` 实现 EAPI 加密、Cookie、可选 API 转发与设置试连；`models.js` 转换数据模型；`lyrics.js` 解析 LRC 与 YRC。
 
 仓库为 [Yasin27878/ypm-netease-plugin](https://github.com/Yasin27878/ypm-netease-plugin)，`plugin.json` 的 `repository` 已指向它。发布新版本时更新 `version`，再打同版本 tag（`v1.2.0`）并在 GitHub 发布带 ZIP 的 Release，应用就能检查更新；从本地文件夹或 ZIP 安装的副本没有来源记录，靠这个字段识别。
+
+### 发布（自动打包）
+
+仓库里的 `.github/workflows/release.yml` 负责打包：在 GitHub 右侧 **Releases → Draft a new release**，新建 tag（例如 `v1.2.0`，目标分支选 `main`），点 **Publish release**，工作流会自动跑测试、执行 `npm run pack`，并把 `ypm-netease-plugin-1.2.0.zip` 作为资产附到这个 Release 上。不需要本地打包再手动拖文件。
+
+- tag 要与 `plugin.json` 的 `version` 一致（`v1.2.0` 或 `1.2.0` 都行），不一致时工作流会失败并说明原因。
+- 资产是发布之后才出现的，Release 页面刷新即可看到；重跑工作流会覆盖同名资产。
+- 只有存在 Release（而不是只有 tag），应用才会把它当成新版本。
 
 ## 参考与许可
 

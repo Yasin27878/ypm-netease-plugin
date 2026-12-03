@@ -1,5 +1,5 @@
-// Builds dist/zero.netease/ with only runtime files, then zips it.
-// Usage: npm run pack
+// Builds dist/<name>/ with only runtime files, then zips it as
+// dist/<name>-<version>.zip. Usage: npm run pack
 import { mkdirSync, rmSync, cpSync, readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -7,11 +7,14 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(join(root, "plugin.json"), "utf8"));
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+// The folder and the archive are named after the repository. The plugin id in
+// plugin.json is what YesPlayMusic keys settings and sessions by, so the folder
+// name is cosmetic and safe to rename.
+const name = pkg.name;
 const dist = join(root, "dist");
-const target = join(dist, manifest.id);
-// The archive is named after the repository; the folder inside keeps the plugin
-// id because YesPlayMusic keys settings, sessions and permissions by it.
-const zip = join(dist, `ypm-netease-plugin-${manifest.version}.zip`);
+const target = join(dist, name);
+const zip = join(dist, `${name}-${manifest.version}.zip`);
 
 const files = [
   "plugin.json", "index.js", "api.js", "models.js", "lyrics.js",
@@ -28,5 +31,5 @@ for (const file of files) {
 }
 cpSync(join(root, "locales"), join(target, "locales"), { recursive: true });
 
-execFileSync("zip", ["-r", "-X", zip, manifest.id], { cwd: dist, stdio: "inherit" });
+execFileSync("zip", ["-r", "-X", zip, name], { cwd: dist, stdio: "inherit" });
 console.log(`\n${zip}`);
