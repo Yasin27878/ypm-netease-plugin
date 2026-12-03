@@ -11,6 +11,8 @@
 - 个人页增加关注／粉丝、最常听歌手与歌曲；专辑补充类型与收藏日期。
 - 音乐云盘翻页改到筛选行；私人 FM 支持不喜欢并按 `seed` 去重。
 - 新增 `package.json`、17 个 Node 测试、真实接口冒烟与打包脚本。
+- 安装包与解压后的文件夹改名为 `ypm-netease-plugin`；安装时在应用里选择文件夹即可，不需要手动复制到插件目录。
+- 新增 Release 工作流：在 GitHub 发布 Release 时自动测试、打包并上传 ZIP。
 
 - Fill in the missing 3.x operations: `testConnection`, `library`, `played`,
   `movePlaylistTrack`, `dislike`, `comments`, `postComment`, `likeComment`,
@@ -28,6 +30,10 @@
 - Move cloud paging into the filter row; personal FM skips disliked tracks and
   honours `seed`.
 - Add `package.json`, 17 Node tests, a live smoke check and a packaging script.
+- Rename the archive and its folder to `ypm-netease-plugin`; pick the folder in
+  the app instead of copying it into the plugin directory by hand.
+- Add a release workflow that tests, packs and uploads the ZIP when a GitHub
+  release is published.
 
 ## 1.1.0 · 2026-11-27
 
